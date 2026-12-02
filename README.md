@@ -6,6 +6,7 @@
 - [luci-app-dae](https://github.com/daeuniverse/openwrt-packages)：基于 eBPF 分流的代理工具。内存占用稍大、上手门槛较高，但直连流量处理性能大幅强于 OpenClash、SSRplus、Passwall 等用户态代理工具
 - [luci-app-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)：传统代理工具。内存占用稍低、简单易用
 - [luci-app-podman](https://github.com/Zerogiven-OpenWRT-Packages/luci-app-podman)：容器管理
+- [honk](https://github.com/kenzok8/openwrt-honk)：基于 eBPF 的透明代理核心及 LuCI 管理界面
 - luci-app-samba4：存储共享
 
 # 致谢
