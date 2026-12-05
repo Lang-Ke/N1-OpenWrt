@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "0 0 1,16 * *"
 
+permissions:
+  contents: write
+
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   REPO_URL: https://github.com/immortalwrt/immortalwrt
@@ -55,7 +58,8 @@ jobs:
       - name: Compile rootfs
         working-directory: ./openwrt
         run: |
-          make -j$(( $(nproc) + 1 )) || make -j1 V=s
+          set -o pipefail
+          make -j$(( $(nproc) + 1 )) V=s BUILD_LOG=1 2>&1 | tee build.log
 
       - name: Package N1 firmware
         uses: ophub/amlogic-s9xxx-openwrt@main
@@ -70,9 +74,26 @@ jobs:
 
       - name: Upload N1 firmware to release
         run: |
-          tag="OpenWrt_${{ env.FILE_DATE }}"
-          gh release create $tag --repo ${{ github.repository }} --title "$tag" --notes "$(printf '首次使用建议全新刷写\n* 基本信息\nIP: 192.168.2.2\n账户: root\n密码: password')" 2> /dev/null || true
-          gh release upload $tag ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz --repo ${{ github.repository }} --clobber
+          set -euo pipefail
+          tag="OpenWrt_${FILE_DATE}"
+          echo "PACKAGED_OUTPUTPATH=${PACKAGED_OUTPUTPATH:-<empty>}"
+          ls -lh "${PACKAGED_OUTPUTPATH}" || true
+          ls -lh "${PACKAGED_OUTPUTPATH}"/*.img.gz
+          gh release view "$tag" --repo "${{ github.repository }}" > /dev/null 2>&1 || \
+            gh release create "$tag" --repo "${{ github.repository }}" --title "$tag" --notes "$(printf '首次使用建议全新刷写\n* 基本信息\nIP: 192.168.2.2\n账户: root\n密码: password')"
+          gh release upload "$tag" "${PACKAGED_OUTPUTPATH}"/*.img.gz --repo "${{ github.repository }}" --clobber
+
+      - name: Upload build failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n1-build-failure-logs
+          path: |
+            openwrt/build.log
+            openwrt/logs/
+            openwrt/.config
+            openwrt/feeds.conf.default
+          if-no-files-found: warn
 
       - name: Delete old releases
         run: |
