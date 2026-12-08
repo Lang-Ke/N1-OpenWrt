@@ -46,10 +46,30 @@ jobs:
         run: |
           mv armsr/armv8/N1/.config openwrt/.config
 
+      - name: Verify honk configuration
+        working-directory: ./openwrt
+        run: |
+          set -euo pipefail
+          make defconfig
+          required_packages="luci-app-daeuniverse luci-i18n-daeuniverse-zh-cn honk kmod-sched-core kmod-sched-bpf kmod-veth kmod-nft-queue v2ray-geoip v2ray-geosite"
+          for pkg in $required_packages; do
+            grep -qx "CONFIG_PACKAGE_${pkg}=y" .config || {
+              echo "::error::Required honk package is missing after defconfig: ${pkg}"
+              exit 1
+            }
+          done
+          grep -qx 'CONFIG_DAEU_WITH_HONK=y' .config
+          grep -qx '# CONFIG_DAEU_WITH_DAE is not set' .config
+          if grep -qE '^CONFIG_PACKAGE_(dae|luci-app-dae)=y' .config; then
+            echo "::error::The original dae packages must remain disabled"
+            exit 1
+          fi
+          test -s feeds/packages/net/honk/files/honk-core.bin
+          echo "honk integration verified; original luci-app-dae and dae are disabled"
+
       - name: Download package
         working-directory: ./openwrt
         run: |
-          make defconfig
           make download -j$(( $(nproc) * 2 ))
 
       - name: Compile rootfs
