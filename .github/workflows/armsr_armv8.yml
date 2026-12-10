@@ -5,18 +5,50 @@ on:
   schedule:
     - cron: "0 0 1,16 * *"
 
+# 上传/删除 release 需要写权限。fork 出来的仓库 GITHUB_TOKEN 默认只读，
+# 不显式声明就会在最后一步 1 秒失败（gh release create 403 被静默吞掉）。
+permissions:
+  contents: write
+
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   REPO_URL: https://github.com/immortalwrt/immortalwrt
   REPO_BRANCH: openwrt-25.12
+  # ccache：冷编译 6 小时打不住，靠缓存把第二次以后的编译压到 1~2 小时
+  CCACHE_DIR: /workdir/openwrt/.ccache
+  CCACHE_MAXSIZE: 2G
+  CCACHE_COMPRESS: "true"
+  CCACHE_COMPILERCHECK: content
+  CCACHE_NOHASHDIR: "1"
+  CCACHE_BASEDIR: /workdir/openwrt
 
 jobs:
-  build:
+  # 10 秒内验证写权限，权限不对直接失败，不再白跑 6 小时编译
+  precheck:
+    name: precheck
     runs-on: ubuntu-24.04
+    steps:
+      - name: Verify GITHUB_TOKEN can write
+        run: |
+          set -euo pipefail
+          tag="precheck-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if ! gh api -X POST "repos/${GITHUB_REPOSITORY}/git/refs" \
+                -f "ref=refs/tags/${tag}" -f "sha=${GITHUB_SHA}" > /dev/null; then
+            echo "::error::GITHUB_TOKEN 没有写权限，最后一步上传 release 必然失败。请到 Settings -> Actions -> General -> Workflow permissions 选择 Read and write permissions 后重跑。"
+            exit 1
+          fi
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${tag}" > /dev/null || true
+          echo "write permission ok"
+
+  build:
+    needs: precheck
+    runs-on: ubuntu-24.04
+    # GitHub 单 job 硬上限 6 小时（360 分钟）。留 10 分钟给收尾和缓存保存。
+    timeout-minutes: 350
 
     steps:
       - name: Checkout
-        uses: actions/checkout@main
+        uses: actions/checkout@v4
 
       - name: Initialize environment
         env:
@@ -34,6 +66,22 @@ jobs:
           ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
           echo "FILE_DATE=$(date +"%Y%m%d")" >> $GITHUB_ENV
 
+      - name: Compute config hash
+        id: cfg
+        run: |
+          echo "hash=$(sha256sum armsr/armv8/N1/.config | cut -c1-12)" >> $GITHUB_OUTPUT
+
+      - name: Restore dl and ccache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /workdir/openwrt/dl
+            /workdir/openwrt/.ccache
+          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}
+          restore-keys: |
+            openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-
+            openwrt-armsr-armv8-
+
       - name: Update & Install feeds
         working-directory: ./openwrt
         run: |
@@ -44,7 +92,7 @@ jobs:
 
       - name: Load N1 custom config
         run: |
-          mv armsr/armv8/N1/.config openwrt/.config
+          cp armsr/armv8/N1/.config openwrt/.config
 
       - name: Verify honk configuration
         working-directory: ./openwrt
@@ -72,10 +120,40 @@ jobs:
         run: |
           make download -j$(( $(nproc) * 2 ))
 
-      - name: Compile rootfs
+      # 第一段编译：4 小时封顶。到点主动停手，让下面的缓存保存有机会执行，
+      # 这样即使整个 job 被 6 小时上限杀掉，这次编译的成果也不会全部丢掉。
+      - name: Compile rootfs (stage 1, 4h cap)
+        working-directory: ./openwrt
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          timeout -s INT --kill-after=60 14400 \
+            make -j$(( $(nproc) + 1 )) V=s 2>&1 | tee build.log
+          echo "stage 1 exit=${PIPESTATUS[0]}"
+
+      - name: Save ccache and dl snapshot
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /workdir/openwrt/dl
+            /workdir/openwrt/.ccache
+          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}-snap
+
+      # 第二段：接着编。已完成的部分 make 会自动跳过，只有新东西要编。
+      - name: Compile rootfs (stage 2)
         working-directory: ./openwrt
         run: |
-          make -j$(( $(nproc) + 1 )) || make -j1 V=s
+          set -o pipefail
+          make -j$(( $(nproc) + 1 )) V=s 2>&1 | tee -a build.log
+
+      - name: Show ccache statistics
+        if: always()
+        working-directory: ./openwrt
+        run: |
+          ./staging_dir/host/bin/ccache -s || ccache -s || true
+          du -sh "$CCACHE_DIR" 2>/dev/null || true
 
       - name: Package N1 firmware
         uses: ophub/amlogic-s9xxx-openwrt@main
@@ -90,10 +168,27 @@ jobs:
 
       - name: Upload N1 firmware to release
         run: |
-          tag="OpenWrt_${{ env.FILE_DATE }}"
-          gh release create $tag --repo ${{ github.repository }} --title "$tag" --notes "$(printf '首次使用建议全新刷写\n* 基本信息\nIP: 192.168.2.2\n账户: root\n密码: password')" 2> /dev/null || true
-          gh release upload $tag ${{ env.PACKAGED_OUTPUTPATH }}/*.img.gz --repo ${{ github.repository }} --clobber
+          set -euo pipefail
+          tag="OpenWrt_${FILE_DATE}"
+          echo "PACKAGED_OUTPUTPATH=${PACKAGED_OUTPUTPATH:-<empty>}"
+          ls -lh "${PACKAGED_OUTPUTPATH}" || true
+          ls -lh "${PACKAGED_OUTPUTPATH}"/*.img.gz
+          gh release view "$tag" --repo "${{ github.repository }}" > /dev/null 2>&1 || \
+            gh release create "$tag" --repo "${{ github.repository }}" --title "$tag" --notes "$(printf '首次使用建议全新刷写\n* 基本信息\nIP: 192.168.2.2\n账户: root\n密码: password')"
+          gh release upload "$tag" "${PACKAGED_OUTPUTPATH}"/*.img.gz --repo "${{ github.repository }}" --clobber
 
       - name: Delete old releases
         run: |
           gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | tail -n +3 | while read -r tag; do gh release delete "$tag" --repo ${{ github.repository }} --cleanup-tag --yes; done
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.run_id }}
+          path: |
+            openwrt/build.log
+            openwrt/logs
+            openwrt/.config
+          if-no-files-found: ignore
+          retention-days: 7
