@@ -17,10 +17,19 @@ env:
   REPO_BRANCH: openwrt-25.12
   REPO_URL: https://github.com/immortalwrt/immortalwrt
   TZ: Asia/Shanghai
+  # ccache：冷编译容易撞 6 小时上限，靠缓存把第二次以后的编译压下来
+  CCACHE_DIR: /workdir/openwrt/.ccache
+  CCACHE_MAXSIZE: 2G
+  CCACHE_COMPRESS: "true"
+  CCACHE_COMPILERCHECK: content
+  CCACHE_NOHASHDIR: "1"
+  CCACHE_BASEDIR: /workdir/openwrt
 
 jobs:
   build:
     runs-on: ubuntu-24.04
+    # GitHub 单 job 硬上限 6 小时（360 分钟）。留 10 分钟给收尾和缓存保存。
+    timeout-minutes: 350
 
     steps:
       # 10 秒内验证写权限，权限不对直接失败，不再白跑 4 小时编译
@@ -53,6 +62,23 @@ jobs:
           ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
           echo "FILE_DATE=$(date +"%Y%m%d")" >> $GITHUB_ENV
 
+      # 必须在 Load N1 custom config 之前算，那一步会把 .config 移走
+      - name: Compute config hash
+        id: cfg
+        run: |
+          echo "hash=$(sha256sum armsr/armv8/N1/.config | cut -c1-12)" >> $GITHUB_OUTPUT
+
+      - name: Restore dl and ccache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /workdir/openwrt/dl
+            /workdir/openwrt/.ccache
+          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}
+          restore-keys: |
+            openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-
+            openwrt-armsr-armv8-
+
       - name: Update & Install feeds
         working-directory: ./openwrt
         run: |
@@ -71,7 +97,27 @@ jobs:
           make defconfig
           make download -j$(( $(nproc) * 2 ))
 
-      - name: Compile rootfs
+      # 第一段编译：4 小时封顶。到点主动停手，让下面的缓存保存有机会执行，
+      # 这样即使整个 job 被 6 小时上限杀掉，这次编译的成果也不会全部丢掉。
+      - name: Compile rootfs (stage 1, 4h cap)
+        working-directory: ./openwrt
+        continue-on-error: true
+        run: |
+          timeout -s INT --kill-after=60 14400 make -j$(( $(nproc) + 1 )) \
+            || echo "stage 1 未跑完（exit=$?），交给 stage 2 续编"
+
+      - name: Save ccache and dl snapshot
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /workdir/openwrt/dl
+            /workdir/openwrt/.ccache
+          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}-snap
+
+      # 第二段：接着编。已完成的部分 make 会自动跳过，只有新东西要编。
+      - name: Compile rootfs (stage 2)
         working-directory: ./openwrt
         run: |
           make -j$(( $(nproc) + 1 )) || make -j1 V=s
