@@ -1,1 +1,154 @@
-bmFtZTogQnVpbGQgSW1tb3J0YWxXcnQtMjUuMTIgZm9yIGFybXNyX2FybXY4CgpvbjoKICB3b3JrZmxvd19kaXNwYXRjaDoKICBzY2hlZHVsZToKICAgIC0gY3JvbjogIjAgMCAxLDE2ICogKiIKICAgICAgdGltZXpvbmU6ICJBc2lhL1NoYW5naGFpIgoKIyDkuIrkvKAv5Yig6ZmkIHJlbGVhc2Ug6ZyA6KaB5YaZ5p2D6ZmQ44CC5pys5LuT5bqT5pivIGZvcmvvvIxmb3JrIOeahCBHSVRIVUJfVE9LRU4g5oGS5Li65Y+q6K+777yMCiMg5LiN5pi+5byP5aOw5piO5bCx5Lya5Zyo5pyA5ZCO5LiA5q2l5aSx6LSl77yIZ2ggcmVsZWFzZSBjcmVhdGUgNDAz77yJ77yM55m96LeRIDQg5Liq5aSa5bCP5pe257yW6K+R44CCCnBlcm1pc3Npb25zOgogIGNvbnRlbnRzOiB3cml0ZQoKZW52OgogIERFQklBTl9GUk9OVEVORDogbm9uaW50ZXJhY3RpdmUKICBHSF9UT0tFTjogJHt7IHNlY3JldHMuR0lUSFVCX1RPS0VOIH19CiAgUkVQT19CUkFOQ0g6IG9wZW53cnQtMjUuMTIKICBSRVBPX1VSTDogaHR0cHM6Ly9naXRodWIuY29tL2ltbW9ydGFsd3J0L2ltbW9ydGFsd3J0CiAgVFo6IEFzaWEvU2hhbmdoYWkKICAjIGNjYWNoZe+8muWGt+e8luivkeWuueaYk+aSniA2IOWwj+aXtuS4iumZkO+8jOmdoOe8k+WtmOaKiuesrOS6jOasoeS7peWQjueahOe8luivkeWOi+S4i+adpQogIENDQUNIRV9ESVI6IC93b3JrZGlyL29wZW53cnQvLmNjYWNoZQogIENDQUNIRV9NQVhTSVpFOiAyRwogIENDQUNIRV9DT01QUkVTUzogInRydWUiCiAgQ0NBQ0hFX0NPTVBJTEVSQ0hFQ0s6IGNvbnRlbnQKICBDQ0FDSEVfTk9IQVNIRElSOiAiMSIKICBDQ0FDSEVfQkFTRURJUjogL3dvcmtkaXIvb3BlbndydAoKam9iczoKICBidWlsZDoKICAgIHJ1bnMtb246IHVidW50dS0yNC4wNAogICAgIyBHaXRIdWIg5Y2VIGpvYiDnoazkuIrpmZAgNiDlsI/ml7bvvIgzNjAg5YiG6ZKf77yJ44CC55WZIDEwIOWIhumSn+e7meaUtuWwvuWSjOe8k+WtmOS/neWtmOOAggogICAgdGltZW91dC1taW51dGVzOiAzNTAKCiAgICBzdGVwczoKICAgICAgIyAxMCDnp5LlhoXpqozor4HlhpnmnYPpmZDvvIzmnYPpmZDkuI3lr7nnm7TmjqXlpLHotKXvvIzkuI3lho3nmb3ot5EgNCDlsI/ml7bnvJbor5EKICAgICAgLSBuYW1lOiBWZXJpZnkgR0lUSFVCX1RPS0VOIGNhbiB3cml0ZQogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1ldW8gcGlwZWZhaWwKICAgICAgICAgIHRhZz0icHJlY2hlY2stJHtHSVRIVUJfUlVOX0lEfS0ke0dJVEhVQl9SVU5fQVRURU1QVH0iCiAgICAgICAgICBpZiAhIGdoIGFwaSAtWCBQT1NUICJyZXBvcy8ke0dJVEhVQl9SRVBPU0lUT1JZfS9naXQvcmVmcyIgXAogICAgICAgICAgICAgICAgLWYgInJlZj1yZWZzL3RhZ3MvJHt0YWd9IiAtZiAic2hhPSR7R0lUSFVCX1NIQX0iID4gL2Rldi9udWxsOyB0aGVuCiAgICAgICAgICAgIGVjaG8gIjo6ZXJyb3I6OkdJVEhVQl9UT0tFTiDmsqHmnInlhpnmnYPpmZDvvIzmnIDlkI7kuIDmraXkuIrkvKAgcmVsZWFzZSDlv4XnhLblpLHotKXjgILor7fnoa7orqQgd29ya2Zsb3cg6aG25bGC5pyJIHBlcm1pc3Npb25zOiBjb250ZW50czogd3JpdGXjgIIiCiAgICAgICAgICAgIGV4aXQgMQogICAgICAgICAgZmkKICAgICAgICAgIGdoIGFwaSAtWCBERUxFVEUgInJlcG9zLyR7R0lUSFVCX1JFUE9TSVRPUll9L2dpdC9yZWZzL3RhZ3MvJHt0YWd9IiA+IC9kZXYvbnVsbCB8fCB0cnVlCiAgICAgICAgICBlY2hvICJ3cml0ZSBwZXJtaXNzaW9uIG9rIgoKICAgICAgLSBuYW1lOiBDaGVja291dAogICAgICAgIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAbWFpbgoKICAgICAgLSBuYW1lOiBJbml0aWFsaXplIGVudmlyb25tZW50CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBzdWRvIC1FIGFwdC1nZXQgLXFxIHVwZGF0ZSA+IC9kZXYvbnVsbAogICAgICAgICAgc3VkbyAtRSBhcHQtZ2V0IC1xcSBpbnN0YWxsIC15IGF1dG9wb2ludCBkZXZpY2UtdHJlZS1jb21waWxlciBnZXR0ZXh0IGdwZXJmIGludGx0b29sIGxpYmVsZi1kZXYgbGlibmN1cnNlcy1kZXYgcHl0aG9uMy1kb2N1dGlscyBweXRob24zLXBseSBweXRob24zLXB5ZWxmdG9vbHMgPiAvZGV2L251bGwKICAgICAgICAgIHN1ZG8gbWtkaXIgLXAgL3dvcmtkaXIKICAgICAgICAgIHN1ZG8gY2hvd24gJFVTRVI6JEdST1VQUyAvd29ya2RpcgoKICAgICAgLSBuYW1lOiBDbG9uZSBzb3VyY2UgY29kZQogICAgICAgIHdvcmtpbmctZGlyZWN0b3J5OiAvd29ya2RpcgogICAgICAgIHJ1bjogfAogICAgICAgICAgZ2l0IGNsb25lICRSRVBPX1VSTCAtYiAkUkVQT19CUkFOQ0ggLS1zaW5nbGUtYnJhbmNoIC0tZGVwdGg9MSBvcGVud3J0CiAgICAgICAgICBsbiAtc2YgL3dvcmtkaXIvb3BlbndydCAkR0lUSFVCX1dPUktTUEFDRS9vcGVud3J0CiAgICAgICAgICBlY2hvICJGSUxFX0RBVEU9JChkYXRlICsiJVklbSVkIikiID4+ICRHSVRIVUJfRU5WCgogICAgICAjIOW/hemhu+WcqCBMb2FkIE4xIGN1c3RvbSBjb25maWcg5LmL5YmN566X77yM6YKj5LiA5q2l5Lya5oqKIC5jb25maWcg56e76LWwCiAgICAgIC0gbmFtZTogQ29tcHV0ZSBjb25maWcgaGFzaAogICAgICAgIGlkOiBjZmcKICAgICAgICBydW46IHwKICAgICAgICAgIGVjaG8gImhhc2g9JChzaGEyNTZzdW0gYXJtc3IvYXJtdjgvTjEvLmNvbmZpZyB8IGN1dCAtYzEtMTIpIiA+PiAkR0lUSFVCX09VVFBVVAoKICAgICAgLSBuYW1lOiBSZXN0b3JlIGRsIGFuZCBjY2FjaGUKICAgICAgICB1c2VzOiBhY3Rpb25zL2NhY2hlL3Jlc3RvcmVAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgcGF0aDogfAogICAgICAgICAgICAvd29ya2Rpci9vcGVud3J0L2RsCiAgICAgICAgICAgIC93b3JrZGlyL29wZW53cnQvLmNjYWNoZQogICAgICAgICAga2V5OiBvcGVud3J0LWFybXNyLWFybXY4LSR7eyBzdGVwcy5jZmcub3V0cHV0cy5oYXNoIH19LSR7eyBnaXRodWIucnVuX2lkIH19CiAgICAgICAgICByZXN0b3JlLWtleXM6IHwKICAgICAgICAgICAgb3BlbndydC1hcm1zci1hcm12OC0ke3sgc3RlcHMuY2ZnLm91dHB1dHMuaGFzaCB9fS0KICAgICAgICAgICAgb3BlbndydC1hcm1zci1hcm12OC0KCiAgICAgIC0gbmFtZTogVXBkYXRlICYgSW5zdGFsbCBmZWVkcwogICAgICAgIHdvcmtpbmctZGlyZWN0b3J5OiAuL29wZW53cnQKICAgICAgICBydW46IHwKICAgICAgICAgIC4vc2NyaXB0cy9mZWVkcyB1cGRhdGUgLWEKICAgICAgICAgIGJhc2ggJEdJVEhVQl9XT1JLU1BBQ0UvYXJtc3IvYXJtdjgvZGl5L2RpeS5zaAogICAgICAgICAgLi9zY3JpcHRzL2ZlZWRzIHVwZGF0ZSAtYQogICAgICAgICAgLi9zY3JpcHRzL2ZlZWRzIGluc3RhbGwgLWEKCiAgICAgIC0gbmFtZTogTG9hZCBOMSBjdXN0b20gY29uZmlnCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBtdiBhcm1zci9hcm12OC9OMS8uY29uZmlnIG9wZW53cnQvLmNvbmZpZwoKICAgICAgLSBuYW1lOiBEb3dubG9hZCBwYWNrYWdlCiAgICAgICAgd29ya2luZy1kaXJlY3Rvcnk6IC4vb3BlbndydAogICAgICAgIHJ1bjogfAogICAgICAgICAgbWFrZSBkZWZjb25maWcKICAgICAgICAgIG1ha2UgZG93bmxvYWQgLWokKCggJChucHJvYykgKiAyICkpCgogICAgICAjIOesrOS4gOautee8luivke+8mjQg5bCP5pe25bCB6aG244CC5Yiw54K55Li75Yqo5YGc5omL77yM6K6p5LiL6Z2i55qE57yT5a2Y5L+d5a2Y5pyJ5py65Lya5omn6KGM77yMCiAgICAgICMg6L+Z5qC35Y2z5L2/5pW05LiqIGpvYiDooqsgNiDlsI/ml7bkuIrpmZDmnYDmjonvvIzov5nmrKHnvJbor5HnmoTmiJDmnpzkuZ/kuI3kvJrlhajpg6jkuKLmjonjgIIKICAgICAgLSBuYW1lOiBDb21waWxlIHJvb3RmcyAoc3RhZ2UgMSwgNGggY2FwKQogICAgICAgIHdvcmtpbmctZGlyZWN0b3J5OiAuL29wZW53cnQKICAgICAgICBjb250aW51ZS1vbi1lcnJvcjogdHJ1ZQogICAgICAgIHJ1bjogfAogICAgICAgICAgdGltZW91dCAtcyBJTlQgLS1raWxsLWFmdGVyPTYwIDE0NDAwIG1ha2UgLWokKCggJChucHJvYykgKyAxICkpIFwKICAgICAgICAgICAgfHwgZWNobyAic3RhZ2UgMSDmnKrot5HlrozvvIhleGl0PSQ/77yJ77yM5Lqk57uZIHN0YWdlIDIg57ut57yWIgoKICAgICAgLSBuYW1lOiBTYXZlIGNjYWNoZSBhbmQgZGwgc25hcHNob3QKICAgICAgICBpZjogYWx3YXlzKCkKICAgICAgICBjb250aW51ZS1vbi1lcnJvcjogdHJ1ZQogICAgICAgIHVzZXM6IGFjdGlvbnMvY2FjaGUvc2F2ZUB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBwYXRoOiB8CiAgICAgICAgICAgIC93b3JrZGlyL29wZW53cnQvZGwKICAgICAgICAgICAgL3dvcmtkaXIvb3BlbndydC8uY2NhY2hlCiAgICAgICAgICBrZXk6IG9wZW53cnQtYXJtc3ItYXJtdjgtJHt7IHN0ZXBzLmNmZy5vdXRwdXRzLmhhc2ggfX0tJHt7IGdpdGh1Yi5ydW5faWQgfX0tc25hcAoKICAgICAgIyDnrKzkuozmrrXvvJrmjqXnnYDnvJbjgILlt7LlrozmiJDnmoTpg6jliIYgbWFrZSDkvJroh6rliqjot7Pov4fvvIzlj6rmnInmlrDkuJzopb/opoHnvJbjgIIKICAgICAgLSBuYW1lOiBDb21waWxlIHJvb3RmcyAoc3RhZ2UgMikKICAgICAgICB3b3JraW5nLWRpcmVjdG9yeTogLi9vcGVud3J0CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBtYWtlIC1qJCgoICQobnByb2MpICsgMSApKSB8fCBtYWtlIC1qMSBWPXMKCiAgICAgIC0gbmFtZTogUGFja2FnZSBOMSBmaXJtd2FyZQogICAgICAgIHVzZXM6IG9waHViL2FtbG9naWMtczl4eHgtb3BlbndydEBtYWluCiAgICAgICAgd2l0aDoKICAgICAgICAgIG9wZW53cnRfcGF0aDogb3BlbndydC9iaW4vdGFyZ2V0cy9hcm1zci9hcm12OC8qcm9vdGZzLnRhci5negogICAgICAgICAgb3BlbndydF9ib2FyZDogczkwNWQKICAgICAgICAgIGtlcm5lbF91c2FnZTogZmxpcHB5CiAgICAgICAgICBvcGVud3J0X2tlcm5lbDogNi4xMi55CiAgICAgICAgICBidWlsZGVyX25hbWU6IG5hbnRheW8KICAgICAgICAgIG9wZW53cnRfZmlsZXM6IGFybXNyL2FybXY4L04xL2ZpbGVzCgogICAgICAtIG5hbWU6IFVwbG9hZCBOMSBmaXJtd2FyZSB0byByZWxlYXNlCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBzZXQgLWV1byBwaXBlZmFpbAogICAgICAgICAgIyDnlKjov5DooYzml7bnjq/looPlj5jph4/or7vlj5YgR0lUSFVCX0VOViDph4zorr7nva7nmoTlgLzvvIzkuI3kvp3otZYgZW52IOS4iuS4i+aWh+ihqOi+vuW8jwogICAgICAgICAgZWNobyAiRklMRV9EQVRFPSR7RklMRV9EQVRFOi08ZW1wdHk+fSIKICAgICAgICAgIGVjaG8gIlBBQ0tBR0VEX09VVFBVVFBBVEg9JHtQQUNLQUdFRF9PVVRQVVRQQVRIOi08ZW1wdHk+fSIKICAgICAgICAgIGlmIFsgLXogIiR7UEFDS0FHRURfT1VUUFVUUEFUSDotfSIgXTsgdGhlbgogICAgICAgICAgICBlY2hvICI6OmVycm9yOjpQQUNLQUdFRF9PVVRQVVRQQVRIIOS4uuepuu+8jOS4iuS4gOatpeayoeacieS6p+WHuuWbuuS7tiIKICAgICAgICAgICAgZXhpdCAxCiAgICAgICAgICBmaQogICAgICAgICAgbHMgLWxoICIke1BBQ0tBR0VEX09VVFBVVFBBVEh9Ii8qLmltZy5negogICAgICAgICAgdGFnPSJPcGVuV3J0XyR7RklMRV9EQVRFOi0kKGRhdGUgKyVZJW0lZCl9IgogICAgICAgICAgIyDlt7LlrZjlnKjlsLHot7Pov4fliJvlu7rvvJvkuI3lho3nlKggMj4vZGV2L251bGwgfHwgdHJ1ZSDmiornnJ/lrp7plJnor6/lkJ7mjokKICAgICAgICAgIGdoIHJlbGVhc2UgdmlldyAiJHRhZyIgLS1yZXBvICIke3sgZ2l0aHViLnJlcG9zaXRvcnkgfX0iID4gL2Rldi9udWxsIDI+JjEgfHwgXAogICAgICAgICAgICBnaCByZWxlYXNlIGNyZWF0ZSAiJHRhZyIgLS1yZXBvICIke3sgZ2l0aHViLnJlcG9zaXRvcnkgfX0iIC0tdGl0bGUgIiR0YWciIC0tbm90ZXMgIiQocHJpbnRmICfpppbmrKHkvb/nlKjlu7rorq7lhajmlrDliLflhplcbiog5Z+65pys5L+h5oGvXG5JUDogMTkyLjE2OC4xLjRcbui0puaItzogcm9vdFxu5a+G56CBOiBwYXNzd29yZCcpIgogICAgICAgICAgZ2ggcmVsZWFzZSB1cGxvYWQgIiR0YWciICIke1BBQ0tBR0VEX09VVFBVVFBBVEh9Ii8qLmltZy5neiAtLXJlcG8gIiR7eyBnaXRodWIucmVwb3NpdG9yeSB9fSIgLS1jbG9iYmVyCgogICAgICAtIG5hbWU6IERlbGV0ZSBvbGQgcmVsZWFzZXMKICAgICAgICBydW46IHwKICAgICAgICAgIGdoIHJlbGVhc2UgbGlzdCAtLXJlcG8gJHt7IGdpdGh1Yi5yZXBvc2l0b3J5IH19IC0tbGltaXQgMTAwIC0tanNvbiB0YWdOYW1lIC0tanEgJy5bXS50YWdOYW1lJyB8IHRhaWwgLW4gKzMgfCB3aGlsZSByZWFkIC1yIHRhZzsgZG8gZ2ggcmVsZWFzZSBkZWxldGUgIiR0YWciIC0tcmVwbyAke3sgZ2l0aHViLnJlcG9zaXRvcnkgfX0gLS1jbGVhbnVwLXRhZyAtLXllczsgZG9uZQo=
+name: Build ImmortalWrt-25.12 for armsr_armv8
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 1,16 * *"
+      timezone: "Asia/Shanghai"
+
+# 上传/删除 release 需要写权限。本仓库是 fork，fork 的 GITHUB_TOKEN 恒为只读，
+# 不显式声明就会在最后一步失败（gh release create 403），白跑 4 个多小时编译。
+permissions:
+  contents: write
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  REPO_BRANCH: openwrt-25.12
+  REPO_URL: https://github.com/immortalwrt/immortalwrt
+  TZ: Asia/Shanghai
+  # ccache：冷编译容易撞 6 小时上限，靠缓存把第二次以后的编译压下来
+  CCACHE_DIR: /workdir/openwrt/.ccache
+  CCACHE_MAXSIZE: 2G
+  CCACHE_COMPRESS: "true"
+  CCACHE_COMPILERCHECK: content
+  CCACHE_NOHASHDIR: "1"
+  CCACHE_BASEDIR: /workdir/openwrt
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # GitHub 单 job 硬上限 6 小时（360 分钟）。留 10 分钟给收尾和缓存保存。
+    timeout-minutes: 350
+
+    steps:
+      # 10 秒内验证写权限，权限不对直接失败，不再白跑 4 小时编译
+      - name: Verify GITHUB_TOKEN can write
+        run: |
+          set -euo pipefail
+          tag="precheck-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if ! gh api -X POST "repos/${GITHUB_REPOSITORY}/git/refs" \
+                -f "ref=refs/tags/${tag}" -f "sha=${GITHUB_SHA}" > /dev/null; then
+            echo "::error::GITHUB_TOKEN 没有写权限，最后一步上传 release 必然失败。请确认 workflow 顶层有 permissions: contents: write。"
+            exit 1
+          fi
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${tag}" > /dev/null || true
+          echo "write permission ok"
+
+      - name: Checkout
+        uses: actions/checkout@main
+
+      - name: Initialize environment
+        run: |
+          sudo -E apt-get -qq update > /dev/null
+          sudo -E apt-get -qq install -y autopoint device-tree-compiler gettext gperf intltool libelf-dev libncurses-dev python3-docutils python3-ply python3-pyelftools > /dev/null
+          sudo mkdir -p /workdir
+          sudo chown $USER:$GROUPS /workdir
+
+      - name: Clone source code
+        working-directory: /workdir
+        run: |
+          git clone $REPO_URL -b $REPO_BRANCH --single-branch --depth=1 openwrt
+          ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
+          echo "FILE_DATE=$(date +"%Y%m%d")" >> $GITHUB_ENV
+
+      # 必须在 Load N1 custom config 之前算，那一步会把 .config 移走
+      - name: Compute config hash
+        id: cfg
+        run: |
+          echo "hash=$(sha256sum armsr/armv8/N1/.config | cut -c1-12)" >> $GITHUB_OUTPUT
+
+      - name: Restore dl and ccache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /workdir/openwrt/dl
+            /workdir/openwrt/.ccache
+          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}
+          restore-keys: |
+            openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-
+            openwrt-armsr-armv8-
+
+      - name: Update & Install feeds
+        working-directory: ./openwrt
+        run: |
+          ./scripts/feeds update -a
+          bash $GITHUB_WORKSPACE/armsr/armv8/diy/diy.sh
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Load N1 custom config
+        run: |
+          mv armsr/armv8/N1/.config openwrt/.config
+
+      - name: Download package
+        working-directory: ./openwrt
+        run: |
+          make defconfig
+          make download -j$(( $(nproc) * 2 ))
+
+      # 第一段编译：4 小时封顶。到点主动停手，让下面的缓存保存有机会执行，
+      # 这样即使整个 job 被 6 小时上限杀掉，这次编译的成果也不会全部丢掉。
+      - name: Compile rootfs (stage 1, 4h cap)
+        working-directory: ./openwrt
+        continue-on-error: true
+        run: |
+          timeout -s INT --kill-after=60 14400 make -j$(( $(nproc) + 1 )) \
+            || echo "stage 1 未跑完（exit=$?），交给 stage 2 续编"
+
+      - name: Save ccache and dl snapshot
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /workdir/openwrt/dl
+            /workdir/openwrt/.ccache
+          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}-snap
+
+      # 第二段：接着编。已完成的部分 make 会自动跳过，只有新东西要编。
+      - name: Compile rootfs (stage 2)
+        working-directory: ./openwrt
+        run: |
+          make -j$(( $(nproc) + 1 )) || make -j1 V=s
+
+      - name: Package N1 firmware
+        uses: ophub/amlogic-s9xxx-openwrt@main
+        with:
+          openwrt_path: openwrt/bin/targets/armsr/armv8/*rootfs.tar.gz
+          openwrt_board: s905d
+          kernel_usage: flippy
+          openwrt_kernel: 6.12.y
+          builder_name: nantayo
+          openwrt_files: armsr/armv8/N1/files
+
+      - name: Upload N1 firmware to release
+        run: |
+          set -euo pipefail
+          # 用运行时环境变量读取 GITHUB_ENV 里设置的值，不依赖 env 上下文表达式
+          echo "FILE_DATE=${FILE_DATE:-<empty>}"
+          echo "PACKAGED_OUTPUTPATH=${PACKAGED_OUTPUTPATH:-<empty>}"
+          if [ -z "${PACKAGED_OUTPUTPATH:-}" ]; then
+            echo "::error::PACKAGED_OUTPUTPATH 为空，上一步没有产出固件"
+            exit 1
+          fi
+          ls -lh "${PACKAGED_OUTPUTPATH}"/*.img.gz
+          tag="OpenWrt_${FILE_DATE:-$(date +%Y%m%d)}"
+          # 已存在就跳过创建；不再用 2>/dev/null || true 把真实错误吞掉
+          gh release view "$tag" --repo "${{ github.repository }}" > /dev/null 2>&1 || \
+            gh release create "$tag" --repo "${{ github.repository }}" --title "$tag" --notes "$(printf '首次使用建议全新刷写\n* 基本信息\nIP: 192.168.1.4\n账户: root\n密码: password')"
+          gh release upload "$tag" "${PACKAGED_OUTPUTPATH}"/*.img.gz --repo "${{ github.repository }}" --clobber
+
+      - name: Delete old releases
+        run: |
+          gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | tail -n +3 | while read -r tag; do gh release delete "$tag" --repo ${{ github.repository }} --cleanup-tag --yes; done
