@@ -17,19 +17,10 @@ env:
   REPO_BRANCH: openwrt-25.12
   REPO_URL: https://github.com/immortalwrt/immortalwrt
   TZ: Asia/Shanghai
-  # ccache：冷编译容易撞 6 小时上限，靠缓存把第二次以后的编译压下来
-  CCACHE_DIR: /workdir/openwrt/.ccache
-  CCACHE_MAXSIZE: 2G
-  CCACHE_COMPRESS: "true"
-  CCACHE_COMPILERCHECK: content
-  CCACHE_NOHASHDIR: "1"
-  CCACHE_BASEDIR: /workdir/openwrt
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    # GitHub 单 job 硬上限 6 小时（360 分钟）。留 10 分钟给收尾和缓存保存。
-    timeout-minutes: 350
 
     steps:
       # 10 秒内验证写权限，权限不对直接失败，不再白跑 4 小时编译
@@ -62,23 +53,6 @@ jobs:
           ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
           echo "FILE_DATE=$(date +"%Y%m%d")" >> $GITHUB_ENV
 
-      # 必须在 Load N1 custom config 之前算，那一步会把 .config 移走
-      - name: Compute config hash
-        id: cfg
-        run: |
-          echo "hash=$(sha256sum armsr/armv8/N1/.config | cut -c1-12)" >> $GITHUB_OUTPUT
-
-      - name: Restore dl and ccache
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            /workdir/openwrt/dl
-            /workdir/openwrt/.ccache
-          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}
-          restore-keys: |
-            openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-
-            openwrt-armsr-armv8-
-
       - name: Update & Install feeds
         working-directory: ./openwrt
         run: |
@@ -97,27 +71,9 @@ jobs:
           make defconfig
           make download -j$(( $(nproc) * 2 ))
 
-      # 第一段编译：4 小时封顶。到点主动停手，让下面的缓存保存有机会执行，
-      # 这样即使整个 job 被 6 小时上限杀掉，这次编译的成果也不会全部丢掉。
-      - name: Compile rootfs (stage 1, 4h cap)
-        working-directory: ./openwrt
-        continue-on-error: true
-        run: |
-          timeout -s INT --kill-after=60 14400 make -j$(( $(nproc) + 1 )) \
-            || echo "stage 1 未跑完（exit=$?），交给 stage 2 续编"
-
-      - name: Save ccache and dl snapshot
-        if: always()
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            /workdir/openwrt/dl
-            /workdir/openwrt/.ccache
-          key: openwrt-armsr-armv8-${{ steps.cfg.outputs.hash }}-${{ github.run_id }}-snap
-
-      # 第二段：接着编。已完成的部分 make 会自动跳过，只有新东西要编。
-      - name: Compile rootfs (stage 2)
+      # 单次编译，与上游 nantayo/N1-OpenWrt 的成功配置一致（实测约 3 小时）。
+      # 不要分段/缓存：cache 只存 dl+ccache 对 node/Go/Rust 无效，反而拖慢。
+      - name: Compile rootfs
         working-directory: ./openwrt
         run: |
           make -j$(( $(nproc) + 1 )) || make -j1 V=s
@@ -135,7 +91,6 @@ jobs:
       - name: Upload N1 firmware to release
         run: |
           set -euo pipefail
-          # 用运行时环境变量读取 GITHUB_ENV 里设置的值，不依赖 env 上下文表达式
           echo "FILE_DATE=${FILE_DATE:-<empty>}"
           echo "PACKAGED_OUTPUTPATH=${PACKAGED_OUTPUTPATH:-<empty>}"
           if [ -z "${PACKAGED_OUTPUTPATH:-}" ]; then
@@ -144,7 +99,6 @@ jobs:
           fi
           ls -lh "${PACKAGED_OUTPUTPATH}"/*.img.gz
           tag="OpenWrt_${FILE_DATE:-$(date +%Y%m%d)}"
-          # 已存在就跳过创建；不再用 2>/dev/null || true 把真实错误吞掉
           gh release view "$tag" --repo "${{ github.repository }}" > /dev/null 2>&1 || \
             gh release create "$tag" --repo "${{ github.repository }}" --title "$tag" --notes "$(printf '首次使用建议全新刷写\n* 基本信息\nIP: 192.168.1.4\n账户: root\n密码: password')"
           gh release upload "$tag" "${PACKAGED_OUTPUTPATH}"/*.img.gz --repo "${{ github.repository }}" --clobber
